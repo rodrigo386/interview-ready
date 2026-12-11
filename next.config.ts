@@ -134,6 +134,17 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
+      // Imagens de compartilhamento (Open Graph) não devem entrar no índice
+      // do Google: o GSC as listava como "rastreada, mas não indexada".
+      // Redes sociais ignoram X-Robots-Tag, então o preview segue funcionando.
+      {
+        source: "/:path*/opengraph-image",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/opengraph-image",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
       {
         source: "/:path*",
         headers: [
