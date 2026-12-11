@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description:
     "Acesse sua conta PrepaVaga para gerenciar suas preparações, currículos e análises de entrevistas.",
   alternates: { canonical: "/login" },
+  // Página sem conteúdo próprio: o GSC a classificava como soft 404.
+  robots: { index: false, follow: true },
 };
 
 function OAuthErrorBanner({ error }: { error?: string }) {
