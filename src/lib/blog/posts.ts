@@ -90,5 +90,8 @@ export function formatPublishedDate(iso: string): string {
     day: "2-digit",
     month: "long",
     year: "numeric",
+    // As datas vêm como "AAAA-MM-DD" (meia-noite UTC); sem fixar o fuso, quem
+    // está no Brasil via o dia anterior.
+    timeZone: "UTC",
   }).format(new Date(iso));
 }

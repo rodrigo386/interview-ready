@@ -73,6 +73,11 @@ export default async function ArticlePage({
   if (!post) notFound();
 
   const articleUrl = `${SITE_URL}/artigos/${post.slug}`;
+  // Só mostra "Atualizado em" quando a data é de fato posterior à publicação;
+  // o dateModified do JSON-LD já existia, faltava o leitor ver a mesma data.
+  const wasUpdated =
+    !!post.updatedAt &&
+    new Date(post.updatedAt).getTime() > new Date(post.publishedAt).getTime();
   const articleImage = `${SITE_URL}/artigos/${post.slug}/opengraph-image`;
 
   const isPersonAuthor =
@@ -229,9 +234,32 @@ export default async function ArticlePage({
               {post.description}
             </p>
             <p className="mt-4 text-xs text-text-tertiary">
-              Publicado em {formatPublishedDate(post.publishedAt)}
-              {post.author ? ` · por ${post.author}` : ""} · {post.readingMinutes} min de
-              leitura
+              Publicado em{" "}
+              <time dateTime={post.publishedAt}>
+                {formatPublishedDate(post.publishedAt)}
+              </time>
+              {wasUpdated && post.updatedAt ? (
+                <>
+                  {" "}
+                  · Atualizado em{" "}
+                  <time dateTime={post.updatedAt}>
+                    {formatPublishedDate(post.updatedAt)}
+                  </time>
+                </>
+              ) : null}
+              {post.author ? (
+                <>
+                  {" "}
+                  · por{" "}
+                  <Link
+                    href="/sobre"
+                    className="underline-offset-4 hover:text-text-primary hover:underline"
+                  >
+                    {post.author}
+                  </Link>
+                </>
+              ) : null}{" "}
+              · {post.readingMinutes} min de leitura
             </p>
           </header>
 
