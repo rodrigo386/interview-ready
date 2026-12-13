@@ -17,6 +17,8 @@ export const metadata: Metadata = {
     description:
       "Guias práticos sobre entrevista de emprego, currículo ATS e perguntas comuns.",
     url: "/artigos",
+    // Sem isto o Next descarta a imagem do app/opengraph-image.tsx nesta rota.
+    images: ["/opengraph-image"],
   },
 };
 

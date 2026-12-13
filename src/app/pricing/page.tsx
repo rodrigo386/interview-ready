@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     description:
       "Análise ATS grátis, na hora. Preparação completa a partir de R$10, sem mensalidade.",
     url: "/pricing",
+    // Sem isto o Next descarta a imagem do app/opengraph-image.tsx nesta rota.
+    images: ["/opengraph-image"],
   },
 };
 

@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     description:
       "Conheça a PrepaVaga: preparação para entrevista de emprego com IA, feita pra quem fala português.",
     url: "/sobre",
+    // Sem isto o Next descarta a imagem do app/opengraph-image.tsx nesta rota.
+    images: ["/opengraph-image"],
   },
 };
 
