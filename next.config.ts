@@ -145,6 +145,13 @@ const nextConfig: NextConfig = {
         source: "/opengraph-image",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
+      // Arquivos de fonte (.woff2) também apareciam no GSC como "rastreada,
+      // mas não indexada". São recursos de renderização, não páginas: noindex
+      // limpa o relatório sem impedir o Googlebot de baixá-los para renderizar.
+      {
+        source: "/_next/static/media/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
       {
         source: "/:path*",
         headers: [
